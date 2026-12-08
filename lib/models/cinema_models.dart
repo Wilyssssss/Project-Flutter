@@ -52,6 +52,22 @@ class Promo {
   final String code;
 }
 
+class PaymentMethod {
+  const PaymentMethod({
+    required this.id,
+    required this.name,
+    required this.subtitle,
+    required this.icon,
+    required this.color,
+  });
+
+  final String id;
+  final String name;
+  final String subtitle;
+  final IconData icon;
+  final Color color;
+}
+
 class Ticket {
   const Ticket({
     required this.code,
@@ -65,6 +81,7 @@ class Ticket {
     required this.colors,
     required this.posterIcon,
     required this.ageRating,
+    required this.paymentMethod,
   });
 
   final String code;
@@ -78,4 +95,5 @@ class Ticket {
   final List<Color> colors;
   final IconData posterIcon;
   final String ageRating;
+  final String paymentMethod;
 }

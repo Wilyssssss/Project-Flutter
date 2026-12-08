@@ -22,6 +22,7 @@ class _BookingScreenState extends State<BookingScreen> {
   int _selectedDate = 0;
   String _selectedTime = showtimes[2];
   int _selectedCinema = 0;
+  int _selectedPayment = 0;
   final Set<String> _selectedSeats = <String>{};
 
   static const List<String> _seatRows = ['A', 'B', 'C', 'D', 'E'];
@@ -34,11 +35,13 @@ class _BookingScreenState extends State<BookingScreen> {
       5,
       (index) => DateTime(today.year, today.month, today.day + index),
     );
+    _selectedPayment = defaultPaymentMethodIndex.value;
   }
 
   int get _pricePerSeat => (widget.movie.price + _selectedCinema * 5000).round();
 
   int get _total => _pricePerSeat * _selectedSeats.length;
+  bool get _canPay => _selectedSeats.isNotEmpty;
 
   void _toggleSeat(String seat) {
     if (occupiedSeats.contains(seat)) return;
@@ -71,6 +74,9 @@ class _BookingScreenState extends State<BookingScreen> {
       return;
     }
 
+    final methods = paymentMethodStore.value;
+    final idx = _selectedPayment < methods.length ? _selectedPayment : 0;
+    final method = methods[idx];
     final ticket = Ticket(
       code: 'CT-${DateTime.now().millisecondsSinceEpoch.toString().substring(7)}',
       movieTitle: widget.movie.title,
@@ -83,6 +89,7 @@ class _BookingScreenState extends State<BookingScreen> {
       colors: widget.movie.colors,
       posterIcon: widget.movie.posterIcon,
       ageRating: widget.movie.ageRating,
+      paymentMethod: method.name,
     );
     addTicket(ticket);
 
@@ -381,6 +388,99 @@ class _BookingScreenState extends State<BookingScreen> {
                   : 'Kursi pilihan: ${sortedSeats.join(', ')}',
               style: const TextStyle(color: AppColors.textMuted, fontSize: 12),
             ),
+            const SizedBox(height: 22),
+            const _SectionTitle(title: 'Metode Pembayaran'),
+            const SizedBox(height: 10),
+            ValueListenableBuilder<int>(
+              valueListenable: defaultPaymentMethodIndex,
+              builder: (context, defaultIndex, _) {
+                return ValueListenableBuilder<List<PaymentMethod>>(
+                  valueListenable: paymentMethodStore,
+                  builder: (context, methods, __) {
+                    final safeSelected = _selectedPayment < methods.length ? _selectedPayment : 0;
+                    return Column(
+                      children: List.generate(methods.length, (index) {
+                        final method = methods[index];
+                        final selected = index == safeSelected;
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: InkWell(
+                            onTap: () => setState(() => _selectedPayment = index),
+                            borderRadius: BorderRadius.circular(14),
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 180),
+                              padding: const EdgeInsets.all(14),
+                              decoration: BoxDecoration(
+                                color: AppColors.surface,
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(
+                                  color: selected ? AppColors.accent : AppColors.border,
+                                ),
+                              ),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: 38,
+                                    height: 38,
+                                    decoration: BoxDecoration(
+                                      color: method.color.withValues(alpha: 0.14),
+                                      borderRadius: BorderRadius.circular(11),
+                                    ),
+                                    child: Icon(method.icon, color: method.color, size: 20),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          method.name,
+                                          style: const TextStyle(
+                                            color: AppColors.text,
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 3),
+                                        Text(
+                                          method.subtitle,
+                                          style: const TextStyle(
+                                            color: AppColors.textMuted,
+                                            fontSize: 10,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  if (index == defaultIndex)
+                                    Container(
+                                      margin: const EdgeInsets.only(right: 8),
+                                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.accent.withValues(alpha: 0.12),
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: const Text(
+                                        'Utama',
+                                        style: TextStyle(color: AppColors.accent, fontSize: 9, fontWeight: FontWeight.w700),
+                                      ),
+                                    ),
+                                  Icon(
+                                    selected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
+                                    color: selected ? AppColors.accent : AppColors.textMuted,
+                                    size: 20,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                      }),
+                    );
+                  },
+                );
+              },
+            ),
           ],
         ),
       ),
@@ -417,8 +517,8 @@ class _BookingScreenState extends State<BookingScreen> {
               Expanded(
                 flex: 2,
                 child: FilledButton(
-                  onPressed: _confirm,
-                  child: const Text('Bayar Sekarang'),
+                  onPressed: _canPay ? _confirm : null,
+                  child: Text('Bayar dengan ${paymentMethodStore.value[_selectedPayment].name}'),
                 ),
               ),
             ],

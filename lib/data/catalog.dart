@@ -5,7 +5,7 @@ const List<Movie> movies = [
   Movie(
     id: 'nusa',
     title: 'Petualangan Nusantara',
-    genre: 'Petualangan • Drama',
+    genre: 'Petualangan - Drama',
     rating: 8.7,
     duration: '118 mnt',
     ageRating: 'SU',
@@ -21,7 +21,7 @@ const List<Movie> movies = [
   Movie(
     id: 'malam',
     title: 'Malam Terakhir',
-    genre: 'Horor • Thriller',
+    genre: 'Horor - Thriller',
     rating: 8.2,
     duration: '96 mnt',
     ageRating: '17+',
@@ -37,7 +37,7 @@ const List<Movie> movies = [
   Movie(
     id: 'hujan',
     title: 'Cinta di Kepingan Hujan',
-    genre: 'Romance • Drama',
+    genre: 'Romance - Drama',
     rating: 8.5,
     duration: '105 mnt',
     ageRating: '13+',
@@ -53,7 +53,7 @@ const List<Movie> movies = [
   Movie(
     id: 'balap',
     title: 'Balap Liar 2026',
-    genre: 'Action • Olahraga',
+    genre: 'Action - Olahraga',
     rating: 7.9,
     duration: '110 mnt',
     ageRating: '17+',
@@ -69,7 +69,7 @@ const List<Movie> movies = [
   Movie(
     id: 'kecil',
     title: 'Si Kecil & Sang Raksasa',
-    genre: 'Animasi • Keluarga',
+    genre: 'Animasi - Keluarga',
     rating: 8.9,
     duration: '92 mnt',
     ageRating: 'SU',
@@ -85,7 +85,7 @@ const List<Movie> movies = [
   Movie(
     id: 'bumi',
     title: 'Misi: Bumi Kita',
-    genre: 'Fiksi Ilmiah • Action',
+    genre: 'Fiksi Ilmiah - Action',
     rating: 8.4,
     duration: '127 mnt',
     ageRating: '13+',
@@ -101,7 +101,7 @@ const List<Movie> movies = [
   Movie(
     id: 'kopi',
     title: 'Rahasia Kedai Kopi',
-    genre: 'Komedi • Drama',
+    genre: 'Komedi - Drama',
     rating: 8.1,
     duration: '99 mnt',
     ageRating: 'SU',
@@ -117,7 +117,7 @@ const List<Movie> movies = [
   Movie(
     id: 'senja',
     title: 'Gelombang Senja',
-    genre: 'Drama • Musik',
+    genre: 'Drama - Musik',
     rating: 7.8,
     duration: '102 mnt',
     ageRating: '13+',
@@ -134,7 +134,7 @@ const List<Movie> movies = [
   Movie(
     id: 'hutan',
     title: 'Penjaga Hutan',
-    genre: 'Petualangan • Keluarga',
+    genre: 'Petualangan - Keluarga',
     rating: 8.6,
     duration: '121 mnt',
     ageRating: '7+',
@@ -147,6 +147,76 @@ const List<Movie> movies = [
     tagline: 'Alam punya suara',
     price: 42000,
     nowShowing: false,
+  ),
+  Movie(
+    id: 'langit',
+    title: 'Langit Merah Jakarta',
+    genre: 'Action - Thriller',
+    rating: 8.3,
+    duration: '115 mnt',
+    ageRating: '17+',
+    synopsis:
+        'Seorang jurnalis muda mengungkap konspirasi besar yang tersembunyi di balik proyek kota masa depan. Satu malam menentukan nasib jutaan orang.',
+    director: 'Joko Anwar',
+    cast: 'Joe Taslim, Tara Basro, Abimana Aryasatya',
+    colors: [Color(0xFFB83A3A), Color(0xFF3A1010)],
+    posterIcon: Icons.location_city,
+    tagline: 'Kebenaran tak bisa dibungkam',
+    price: 52000,
+  ),
+  Movie(
+    id: 'bintang',
+    title: 'Bintang di Atas Laut',
+    genre: 'Romance - Petualangan',
+    rating: 8.0,
+    duration: '108 mnt',
+    ageRating: '13+',
+    synopsis:
+        'Dua sahabat masa kecil bertemu kembali dalam pelayaran keliling Nusantara. Di antara ombak dan bintang, mereka harus memilih antara mimpi dan cinta.',
+    director: 'Yandy Laurens',
+    cast: 'Prilly Latuconsina, Refal Hady, Bryan Domani',
+    colors: [Color(0xFF1E8FCF), Color(0xFF0C2D52)],
+    posterIcon: Icons.sailing,
+    tagline: 'Cinta berlayar tanpa peta',
+    price: 46000,
+  ),
+];
+
+const List<PaymentMethod> paymentMethods = [
+  PaymentMethod(
+    id: 'ewallet',
+    name: 'E-Wallet',
+    subtitle: 'GoPay, OVO, Dana, ShopeePay',
+    icon: Icons.account_balance_wallet_rounded,
+    color: Color(0xFF3CCF91),
+  ),
+  PaymentMethod(
+    id: 'va',
+    name: 'Virtual Account',
+    subtitle: 'BCA, Mandiri, BNI, BRI',
+    icon: Icons.account_balance_rounded,
+    color: Color(0xFF5B8CFF),
+  ),
+  PaymentMethod(
+    id: 'qris',
+    name: 'QRIS',
+    subtitle: 'Scan dan bayar instan',
+    icon: Icons.qr_code_2_rounded,
+    color: Color(0xFFB388FF),
+  ),
+  PaymentMethod(
+    id: 'card',
+    name: 'Kartu Debit/Kredit',
+    subtitle: 'Visa, Mastercard, JCB',
+    icon: Icons.credit_card_rounded,
+    color: Color(0xFFFFA45C),
+  ),
+  PaymentMethod(
+    id: 'cash',
+    name: 'Bayar di Kasir',
+    subtitle: 'Bayar langsung di bioskop',
+    icon: Icons.payments_rounded,
+    color: Color(0xFF7EE081),
   ),
 ];
 

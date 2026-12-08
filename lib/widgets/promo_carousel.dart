@@ -1,9 +1,9 @@
-import 'dart:async';
+﻿import "dart:async";
 
-import 'package:app/data/catalog.dart';
-import 'package:app/models/cinema_models.dart';
-import 'package:app/theme/app_theme.dart';
-import 'package:material_ui/material_ui.dart';
+import "package:app/data/catalog.dart";
+import "package:app/models/cinema_models.dart";
+import "package:app/theme/app_theme.dart";
+import "package:material_ui/material_ui.dart";
 
 class PromoCarousel extends StatefulWidget {
   const PromoCarousel({super.key});
@@ -88,116 +88,67 @@ class _PromoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(22),
-        child: Stack(
-          children: [
-            Positioned.fill(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: promo.colors,
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(22),
+          onTap: () {
+            showModalBottomSheet<void>(
+              context: context,
+              backgroundColor: AppColors.surface,
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
               ),
-            ),
-            Positioned(
-              right: -18,
-              bottom: -42,
-              child: Icon(
-                promo.icon,
-                size: 176,
-                color: Colors.white.withValues(alpha: 0.13),
-              ),
-            ),
-            Positioned(
-              top: -44,
-              right: 64,
-              child: Container(
-                width: 130,
-                height: 130,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.12),
-                    width: 18,
-                  ),
-                ),
-              ),
-            ),
-            LayoutBuilder(
-              builder: (context, constraints) {
-                final compact = constraints.maxWidth < 310;
+              builder: (sheetContext) {
                 return Padding(
-                  padding: EdgeInsets.all(compact ? 14 : 20),
+                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
                   child: Column(
+                    mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                        decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.22),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          promo.badge,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 9,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 1.4,
+                      Center(
+                        child: Container(
+                          width: 36,
+                          height: 4,
+                          decoration: BoxDecoration(
+                            color: AppColors.border,
+                            borderRadius: BorderRadius.circular(99),
                           ),
                         ),
                       ),
-                      const Spacer(),
-                      Text(
-                        promo.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: compact ? 20 : 25,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                      SizedBox(height: compact ? 2 : 4),
-                      Text(
-                        promo.subtitle,
-                        maxLines: compact ? 1 : 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.85),
-                          fontSize: compact ? 10 : 12,
-                        ),
-                      ),
-                      SizedBox(height: compact ? 8 : 12),
+                      const SizedBox(height: 16),
+                      Text(promo.title, style: const TextStyle(color: AppColors.text, fontSize: 18, fontWeight: FontWeight.w800)),
+                      const SizedBox(height: 6),
+                      Text(promo.subtitle, style: const TextStyle(color: AppColors.textMuted, fontSize: 12)),
+                      const SizedBox(height: 16),
                       Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: compact ? 10 : 12,
-                          vertical: compact ? 6 : 7,
-                        ),
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(99),
+                          color: AppColors.surfaceLight,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: AppColors.border),
                         ),
                         child: Row(
-                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            Text(
-                              'Kode: ${promo.code}',
-                              style: TextStyle(
-                                color: const Color(0xFF20243A),
-                                fontSize: compact ? 9 : 10,
-                                fontWeight: FontWeight.w800,
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Text('Kode Promo', style: TextStyle(color: AppColors.textMuted, fontSize: 11)),
+                                  const SizedBox(height: 4),
+                                  Text(promo.code, style: const TextStyle(color: AppColors.accent, fontSize: 18, fontWeight: FontWeight.w800, letterSpacing: 1.2)),
+                                ],
                               ),
                             ),
-                            SizedBox(width: compact ? 4 : 6),
-                            Icon(
-                              Icons.arrow_forward_rounded,
-                              size: compact ? 11 : 13,
-                              color: const Color(0xFF20243A),
+                            FilledButton(
+                              onPressed: () {
+                                Navigator.pop(sheetContext);
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(content: Text('Kode ${promo.code} disalin (demo)'), behavior: SnackBarBehavior.floating),
+                                );
+                              },
+                              child: const Text('Gunakan'),
                             ),
                           ],
                         ),
@@ -206,8 +157,130 @@ class _PromoCard extends StatelessWidget {
                   ),
                 );
               },
+            );
+          },
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(22),
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: promo.colors,
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  right: -18,
+                  bottom: -42,
+                  child: Icon(
+                    promo.icon,
+                    size: 176,
+                    color: Colors.white.withValues(alpha: 0.13),
+                  ),
+                ),
+                Positioned(
+                  top: -44,
+                  right: 64,
+                  child: Container(
+                    width: 130,
+                    height: 130,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.12),
+                        width: 18,
+                      ),
+                    ),
+                  ),
+                ),
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final compact = constraints.maxWidth < 310;
+                    return Padding(
+                      padding: EdgeInsets.all(compact ? 14 : 20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                            decoration: BoxDecoration(
+                              color: Colors.black.withValues(alpha: 0.22),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              promo.badge,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 9,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 1.4,
+                              ),
+                            ),
+                          ),
+                          const Spacer(),
+                          Text(
+                            promo.title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: compact ? 20 : 25,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          SizedBox(height: compact ? 2 : 4),
+                          Text(
+                            promo.subtitle,
+                            maxLines: compact ? 1 : 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.85),
+                              fontSize: compact ? 10 : 12,
+                            ),
+                          ),
+                          SizedBox(height: compact ? 8 : 12),
+                          Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: compact ? 10 : 12,
+                              vertical: compact ? 6 : 7,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(99),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  'Kode: ${promo.code}',
+                                  style: TextStyle(
+                                    color: const Color(0xFF20243A),
+                                    fontSize: compact ? 9 : 10,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                                SizedBox(width: compact ? 4 : 6),
+                                Icon(
+                                  Icons.arrow_forward_rounded,
+                                  size: compact ? 11 : 13,
+                                  color: const Color(0xFF20243A),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

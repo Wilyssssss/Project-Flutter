@@ -223,6 +223,14 @@ class HomeScreen extends StatelessWidget {
               return _CinemaTile(
                 name: cinemas[index],
                 distance: ['1,2 km', '2,4 km', '3,8 km'][index],
+                onTap: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('${cinemas[index]} dipilih (demo)'),
+                      behavior: SnackBarBehavior.floating,
+                    ),
+                  );
+                },
               );
             }),
           ],
@@ -233,22 +241,26 @@ class HomeScreen extends StatelessWidget {
 }
 
 class _CinemaTile extends StatelessWidget {
-  const _CinemaTile({required this.name, required this.distance});
+  const _CinemaTile({required this.name, required this.distance, required this.onTap});
 
   final String name;
   final String distance;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(13),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Row(
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.all(13),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.border),
+        ),
+        child: Row(
         children: [
           Container(
             width: 40,
@@ -304,6 +316,7 @@ class _CinemaTile extends StatelessWidget {
           ),
           const Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
         ],
+        ),
       ),
     );
   }

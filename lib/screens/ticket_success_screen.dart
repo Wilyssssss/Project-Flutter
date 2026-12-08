@@ -184,6 +184,8 @@ class _ETicketCard extends StatelessWidget {
                     const SizedBox(height: 14),
                     _DetailRow(label: 'Kursi', value: ticket.seats.join(', ')),
                     const SizedBox(height: 14),
+                    _DetailRow(label: 'Pembayaran', value: ticket.paymentMethod),
+                    const SizedBox(height: 14),
                     _DetailRow(
                       label: 'Total',
                       value: formatRupiah(ticket.total),
