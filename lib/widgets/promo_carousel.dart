@@ -40,6 +40,18 @@ class _PromoCarouselState extends State<PromoCarousel> {
     super.dispose();
   }
 
+  void _jumpTo(int index) {
+    final current = _controller.page?.round() ?? _controller.initialPage;
+    final base = (current ~/ promos.length) * promos.length;
+    var target = base + index;
+    if (target <= current) target += promos.length;
+    _controller.animateToPage(
+      target,
+      duration: const Duration(milliseconds: 350),
+      curve: Curves.easeInOut,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -62,14 +74,21 @@ class _PromoCarouselState extends State<PromoCarousel> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: List.generate(promos.length, (index) {
             final active = index == _current;
-            return AnimatedContainer(
-              duration: const Duration(milliseconds: 250),
-              margin: const EdgeInsets.symmetric(horizontal: 4),
-              width: active ? 20 : 6,
-              height: 6,
-              decoration: BoxDecoration(
-                color: active ? AppColors.accent : AppColors.border,
-                borderRadius: BorderRadius.circular(99),
+            return GestureDetector(
+              onTap: () => _jumpTo(index),
+              behavior: HitTestBehavior.opaque,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 250),
+                  margin: const EdgeInsets.symmetric(horizontal: 4),
+                  width: active ? 20 : 6,
+                  height: 6,
+                  decoration: BoxDecoration(
+                    color: active ? AppColors.accent : AppColors.border,
+                    borderRadius: BorderRadius.circular(99),
+                  ),
+                ),
               ),
             );
           }),

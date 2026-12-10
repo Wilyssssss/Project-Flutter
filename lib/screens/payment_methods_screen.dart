@@ -101,7 +101,7 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
         builder: (context, methods, _) {
           return ValueListenableBuilder<int>(
             valueListenable: defaultPaymentMethodIndex,
-            builder: (context, defaultIndex, __) {
+            builder: (context, defaultIndex, _) {
               return ListView(
                 padding: const EdgeInsets.all(20),
                 children: [

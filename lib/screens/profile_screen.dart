@@ -3,7 +3,9 @@ import "package:app/theme/app_theme.dart";
 import "package:material_ui/material_ui.dart";
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+  const ProfileScreen({super.key, this.onOpenTickets});
+
+  final VoidCallback? onOpenTickets;
 
   @override
   Widget build(BuildContext context) {
@@ -57,12 +59,24 @@ class ProfileScreen extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Row(
-              children: const [
-                _StatCard(value: "12", label: "Tiket"),
-                SizedBox(width: 10),
-                _StatCard(value: "3", label: "Promo"),
-                SizedBox(width: 10),
-                _StatCard(value: "4.9", label: "Rating"),
+              children: [
+                _StatCard(value: "12", label: "Tiket", onTap: onOpenTickets),
+                const SizedBox(width: 10),
+                _StatCard(
+                  value: "3",
+                  label: "Promo",
+                  onTap: () {
+                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('3 promo aktif untukmu'), behavior: SnackBarBehavior.floating));
+                  },
+                ),
+                const SizedBox(width: 10),
+                _StatCard(
+                  value: "4.9",
+                  label: "Rating",
+                  onTap: () {
+                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Rating kamu 4.9 dari 5'), behavior: SnackBarBehavior.floating));
+                  },
+                ),
               ],
             ),
             const SizedBox(height: 22),
@@ -108,20 +122,25 @@ class ProfileScreen extends StatelessWidget {
 }
 
 class _StatCard extends StatelessWidget {
-  const _StatCard({required this.value, required this.label});
+  const _StatCard({required this.value, required this.label, this.onTap});
   final String value;
   final String label;
+  final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.border)),
-        child: Column(children: [
-          Text(value, style: const TextStyle(color: AppColors.text, fontSize: 17, fontWeight: FontWeight.w800)),
-          const SizedBox(height: 3),
-          Text(label, style: const TextStyle(color: AppColors.textMuted, fontSize: 11)),
-        ]),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 14),
+          decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.border)),
+          child: Column(children: [
+            Text(value, style: const TextStyle(color: AppColors.text, fontSize: 17, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 3),
+            Text(label, style: const TextStyle(color: AppColors.textMuted, fontSize: 11)),
+          ]),
+        ),
       ),
     );
   }
@@ -243,7 +262,7 @@ class _HistoryItem extends StatelessWidget {
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(title, style: const TextStyle(color: AppColors.text, fontSize: 13, fontWeight: FontWeight.w700)),
           const SizedBox(height: 3),
-          Text('$date • $method', style: const TextStyle(color: AppColors.textMuted, fontSize: 11)),
+          Text('$date ï¿½ $method', style: const TextStyle(color: AppColors.textMuted, fontSize: 11)),
         ])),
         Text(total, style: const TextStyle(color: AppColors.accent, fontSize: 12, fontWeight: FontWeight.w800)),
       ]),

@@ -1,5 +1,6 @@
 import 'package:app/data/catalog.dart';
 import 'package:app/models/cinema_models.dart';
+import 'package:app/screens/qris_payment_screen.dart';
 import 'package:app/screens/root_screen.dart';
 import 'package:app/screens/ticket_success_screen.dart';
 import 'package:app/state/ticket_store.dart';
@@ -9,9 +10,10 @@ import 'package:app/widgets/poster_art.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BookingScreen extends StatefulWidget {
-  const BookingScreen({super.key, required this.movie});
+  const BookingScreen({super.key, required this.movie, this.initialTime});
 
   final Movie movie;
+  final String? initialTime;
 
   @override
   State<BookingScreen> createState() => _BookingScreenState();
@@ -20,7 +22,7 @@ class BookingScreen extends StatefulWidget {
 class _BookingScreenState extends State<BookingScreen> {
   late final List<DateTime> _dates;
   int _selectedDate = 0;
-  String _selectedTime = showtimes[2];
+  late String _selectedTime;
   int _selectedCinema = 0;
   int _selectedPayment = 0;
   final Set<String> _selectedSeats = <String>{};
@@ -35,6 +37,7 @@ class _BookingScreenState extends State<BookingScreen> {
       5,
       (index) => DateTime(today.year, today.month, today.day + index),
     );
+    _selectedTime = widget.initialTime ?? showtimes[2];
     _selectedPayment = defaultPaymentMethodIndex.value;
   }
 
@@ -63,7 +66,7 @@ class _BookingScreenState extends State<BookingScreen> {
     });
   }
 
-  void _confirm() {
+  Future<void> _confirm() async {
     if (_selectedSeats.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -77,8 +80,24 @@ class _BookingScreenState extends State<BookingScreen> {
     final methods = paymentMethodStore.value;
     final idx = _selectedPayment < methods.length ? _selectedPayment : 0;
     final method = methods[idx];
+    final bookingCode =
+        'CT-${DateTime.now().millisecondsSinceEpoch.toString().substring(7)}';
+
+    if (method.id == 'qris') {
+      final router = Navigator.of(context);
+      final paid = await router.push<bool>(
+        MaterialPageRoute<bool>(
+          builder: (_) => QrisPaymentScreen(
+            amount: _total,
+            bookingCode: bookingCode,
+          ),
+        ),
+      );
+      if (paid != true || !mounted) return;
+    }
+
     final ticket = Ticket(
-      code: 'CT-${DateTime.now().millisecondsSinceEpoch.toString().substring(7)}',
+      code: bookingCode,
       movieTitle: widget.movie.title,
       genre: widget.movie.genre,
       cinema: cinemas[_selectedCinema],
@@ -93,6 +112,7 @@ class _BookingScreenState extends State<BookingScreen> {
     );
     addTicket(ticket);
 
+    if (!mounted) return;
     final navigator = Navigator.of(context);
     navigator.pushReplacement(
       MaterialPageRoute<void>(
@@ -396,7 +416,7 @@ class _BookingScreenState extends State<BookingScreen> {
               builder: (context, defaultIndex, _) {
                 return ValueListenableBuilder<List<PaymentMethod>>(
                   valueListenable: paymentMethodStore,
-                  builder: (context, methods, __) {
+                  builder: (context, methods, _) {
                     final safeSelected = _selectedPayment < methods.length ? _selectedPayment : 0;
                     return Column(
                       children: List.generate(methods.length, (index) {
@@ -516,9 +536,18 @@ class _BookingScreenState extends State<BookingScreen> {
               ),
               Expanded(
                 flex: 2,
-                child: FilledButton(
-                  onPressed: _canPay ? _confirm : null,
-                  child: Text('Bayar dengan ${paymentMethodStore.value[_selectedPayment].name}'),
+                child: ValueListenableBuilder<List<PaymentMethod>>(
+                  valueListenable: paymentMethodStore,
+                  builder: (context, methods, _) {
+                    final safe = _selectedPayment < methods.length ? _selectedPayment : 0;
+                    final label = methods.isEmpty
+                        ? 'Bayar'
+                        : 'Bayar dengan ${methods[safe].name}';
+                    return FilledButton(
+                      onPressed: _canPay && methods.isNotEmpty ? _confirm : null,
+                      child: Text(label),
+                    );
+                  },
                 ),
               ),
             ],

@@ -46,7 +46,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('A1'));
     await tester.pump();
-    await tester.tap(find.text('Bayar Sekarang'));
+    await tester.tap(find.text('Bayar dengan E-Wallet'));
     await tester.pumpAndSettle();
 
     expect(find.text('Pemesanan Berhasil!'), findsOneWidget);
@@ -76,7 +76,7 @@ void main() {
     await tester.tap(find.text('A1'));
     await tester.pump();
 
-    await tester.tap(find.text('Bayar Sekarang'));
+    await tester.tap(find.text('Bayar dengan E-Wallet'));
     await tester.pumpAndSettle();
     expect(find.text('Pemesanan Berhasil!'), findsOneWidget);
 
@@ -108,4 +108,44 @@ void main() {
 
     await tester.pumpWidget(const SizedBox.shrink());
   });
+
+  testWidgets('Pembayaran QRIS menampilkan kode QR lalu berhasil', (tester) async {
+    await tester.pumpWidget(const AplikasiBioskop());
+    await tester.pump(const Duration(milliseconds: 100));
+
+    await tester.ensureVisible(find.text('Petualangan Nusantara').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Petualangan Nusantara').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Sinopsis'), findsOneWidget);
+
+    await tester.tap(find.text('Pesan Tiket'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pilih Kursi'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('A1'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('A1'));
+    await tester.pump();
+
+    await tester.ensureVisible(find.text('QRIS'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('QRIS'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Bayar dengan QRIS'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Pembayaran QRIS'), findsOneWidget);
+    expect(find.text('Saya Sudah Bayar'), findsOneWidget);
+
+    await tester.tap(find.text('Saya Sudah Bayar'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Pemesanan Berhasil!'), findsOneWidget);
+    expect(find.text('QRIS'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
 }
+

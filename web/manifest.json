@@ -1,11 +1,11 @@
 {
-    "name": "app",
-    "short_name": "app",
+    "name": "Cinema Willy",
+    "short_name": "Cinema Willy",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#060B1B",
+    "theme_color": "#52E5C0",
+    "description": "Aplikasi pemesanan tiket bioskop bertema aurora.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

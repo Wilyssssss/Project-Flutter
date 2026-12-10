@@ -6,13 +6,21 @@ import 'package:app/utils/format.dart';
 import 'package:app/widgets/poster_art.dart';
 import 'package:material_ui/material_ui.dart';
 
-class MovieDetailScreen extends StatelessWidget {
+class MovieDetailScreen extends StatefulWidget {
   const MovieDetailScreen({super.key, required this.movie});
 
   final Movie movie;
 
   @override
+  State<MovieDetailScreen> createState() => _MovieDetailScreenState();
+}
+
+class _MovieDetailScreenState extends State<MovieDetailScreen> {
+  late String _selectedTime = showtimes[2];
+
+  @override
   Widget build(BuildContext context) {
+    final movie = widget.movie;
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -203,26 +211,40 @@ class MovieDetailScreen extends StatelessWidget {
                       itemCount: showtimes.length,
                       separatorBuilder: (_, _) => const SizedBox(width: 8),
                       itemBuilder: (context, index) {
-                        return Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          decoration: BoxDecoration(
-                            color: AppColors.surface,
-                            borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: AppColors.border),
-                          ),
-                          child: Center(
-                            child: Text(
-                              '${showtimes[index]} WIB',
-                              style: const TextStyle(
-                                color: AppColors.textMuted,
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
+                        final time = showtimes[index];
+                        final selected = time == _selectedTime;
+                        return InkWell(
+                          onTap: () => setState(() => _selectedTime = time),
+                          borderRadius: BorderRadius.circular(10),
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 160),
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                            decoration: BoxDecoration(
+                              color: selected ? AppColors.accent : AppColors.surface,
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                color: selected ? AppColors.accent : AppColors.border,
+                              ),
+                            ),
+                            child: Center(
+                              child: Text(
+                                '$time WIB',
+                                style: TextStyle(
+                                  color: selected ? AppColors.onAccent : AppColors.textMuted,
+                                  fontSize: 11,
+                                  fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                                ),
                               ),
                             ),
                           ),
                         );
                       },
                     ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    'Jam dipilih: $_selectedTime WIB',
+                    style: const TextStyle(color: AppColors.textMuted, fontSize: 11),
                   ),
                 ],
               ),
@@ -267,7 +289,10 @@ class MovieDetailScreen extends StatelessWidget {
                       ? () {
                           Navigator.of(context).push(
                             MaterialPageRoute<void>(
-                              builder: (_) => BookingScreen(movie: movie),
+                              builder: (_) => BookingScreen(
+                                movie: movie,
+                                initialTime: _selectedTime,
+                              ),
                             ),
                           );
                         }

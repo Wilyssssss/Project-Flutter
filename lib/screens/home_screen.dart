@@ -223,19 +223,138 @@ class HomeScreen extends StatelessWidget {
               return _CinemaTile(
                 name: cinemas[index],
                 distance: ['1,2 km', '2,4 km', '3,8 km'][index],
-                onTap: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('${cinemas[index]} dipilih (demo)'),
-                      behavior: SnackBarBehavior.floating,
-                    ),
-                  );
-                },
+                onTap: () => _showCinemaSheet(context, index),
               );
             }),
           ],
         ),
       ),
+    );
+  }
+
+  void _showCinemaSheet(BuildContext context, int index) {
+    const locations = [
+      'Jakarta Selatan • 1,2 km',
+      'Jakarta Pusat • 2,4 km',
+      'Jakarta Barat • 3,8 km',
+    ];
+    const facilities = [
+      'Studio Premier',
+      'Dolby Atmos',
+      'Kursi Recliner',
+      'Snack Bar',
+    ];
+
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppColors.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (sheetContext) {
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 36,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: AppColors.border,
+                    borderRadius: BorderRadius.circular(99),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Container(
+                    width: 46,
+                    height: 46,
+                    decoration: BoxDecoration(
+                      color: AppColors.purple.withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(13),
+                    ),
+                    child: const Icon(
+                      Icons.meeting_room_rounded,
+                      color: AppColors.purple,
+                      size: 24,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          cinemas[index],
+                          style: const TextStyle(
+                            color: AppColors.text,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          locations[index % locations.length],
+                          style: const TextStyle(
+                            color: AppColors.textMuted,
+                            fontSize: 11,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Row(
+                    children: const [
+                      Icon(Icons.star_rounded, size: 14, color: Color(0xFFFFC857)),
+                      SizedBox(width: 3),
+                      Text(
+                        '4.8',
+                        style: TextStyle(color: AppColors.text, fontSize: 12, fontWeight: FontWeight.w700),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: facilities.map((facility) {
+                  return Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: AppColors.surfaceLight,
+                      borderRadius: BorderRadius.circular(9),
+                      border: Border.all(color: AppColors.border),
+                    ),
+                    child: Text(
+                      facility,
+                      style: const TextStyle(color: AppColors.textMuted, fontSize: 10),
+                    ),
+                  );
+                }).toList(),
+              ),
+              const SizedBox(height: 18),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  onPressed: () {
+                    Navigator.pop(sheetContext);
+                    onSeeAll();
+                  },
+                  icon: const Icon(Icons.movie_rounded),
+                  label: const Text('Lihat Film di Bioskop Ini'),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

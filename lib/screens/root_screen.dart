@@ -49,7 +49,7 @@ class _RootScreenState extends State<RootScreen> {
           ),
           MoviesScreen(onOpenMovie: _openMovie),
           TicketsScreen(onExplore: () => _goTo(1)),
-          const ProfileScreen(),
+          ProfileScreen(onOpenTickets: () => _goTo(2)),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(
